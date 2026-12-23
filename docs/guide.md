@@ -78,7 +78,7 @@ orchestra install-hook
 # Restart Claude Code
 ```
 
-> **The hook doesn't run yet.** It is written to `~/.claude/hooks/hooks.json`, but Claude Code reads hooks from `settings.json`. It also looks for `user_prompt`, while Claude Code sends `prompt`. Saved state isn't read back between runs either, because it is stored in capitals and read in lower case. The rest of this page describes the design.
+> **The hook doesn't run yet.** It is written to `~/.claude/hooks/hooks.json`, but Claude Code reads hooks from `settings.json`. It also looks for `user_prompt`, while Claude Code sends `prompt`. What you save with `orchestra set` isn't read back either, because it is stored in capitals and read in lower case. State saved from Python is read back. The rest of this page describes the design.
 
 ---
 

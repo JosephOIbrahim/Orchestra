@@ -4,7 +4,7 @@
 
 # A guardrail for how you work with AI.
 
-Orchestra spots when you're frustrated, stuck or worn out, and works out how the AI should respond.
+Orchestra spots when you're frustrated, overwhelmed or stuck, and works out how the AI should respond.
 
 <br>
 
@@ -44,7 +44,7 @@ orchestra set -b YELLOW -e low
 orchestra status
 ```
 
-`-b` is burnout: `GREEN`, `YELLOW`, `ORANGE` or `RED`. `-e` is energy.
+`-b` is burnout: `GREEN`, `YELLOW`, `ORANGE` or `RED`. `-e` is energy. This shows in the status and dashboard, but [messages don't use it yet](#04-limits).
 
 <br>
 
@@ -54,7 +54,7 @@ orchestra status
 orchestra
 ```
 
-**[More setup, including your shell prompt](docs/QUICKSTART.md)**
+**[More setup, including your shell prompt](docs/QUICKSTART.md)**. Skip its `install-hook` step for now.
 
 <img src="assets/readme/section-2.svg" alt="Section 2 of 5" width="100%" height="80">
 
@@ -82,8 +82,8 @@ flowchart TD
 
 | If you seem | It asks the AI for |
 |:---|:---|
-| **1. Frustrated** | Empathy first |
-| **2. Overwhelmed or stuck** | Smaller pieces |
+| **1. Frustrated or overwhelmed** | Empathy first |
+| **2. Stuck** | Smaller pieces |
 | **3. Depleted** | Easy wins and rest |
 | **4. Off track** | A gentle nudge back |
 | **5. Finished** | A moment to mark the win |
@@ -92,7 +92,9 @@ flowchart TD
 
 <br>
 
-**Low energy limits depth.** When you're depleted or at red, it asks for the lightest answer, even if you ask for more.
+**It looks for plain words,** such as "frustrated", "stuck" or "done". Being tired is different: it comes from your saved state, not from what you write.
+
+**Low energy limits depth.** When your saved state is depleted or red, it asks for the lightest answer, even if you ask for more.
 
 <img src="assets/readme/section-3.svg" alt="Section 3 of 5" width="100%" height="80">
 
@@ -118,7 +120,8 @@ The same message in the same state gives the same answer every time.
 |:---|:---|
 | **The Claude Code hook never runs** | It's written to `~/.claude/hooks/hooks.json`. Claude Code reads hooks from `settings.json` |
 | **It would skip your message** | The hook looks for `user_prompt`. Claude Code sends `prompt` |
-| **Your state resets** | `orchestra set` is saved, but the next message starts from green again |
+| **`orchestra set` isn't used** | It saves in capitals, and the part that reads messages expects lower case, so it starts from green |
+| **"I'm exhausted" changes nothing** | Tiredness in a message is noticed but not acted on |
 
 <br>
 
